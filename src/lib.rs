@@ -42,6 +42,16 @@ impl Digest {
         }
     }
 
+    /// Continues a computation from a previously returned `sum64` value.
+    ///
+    /// A checksum of zero starts a new computation, just like `new`.
+    pub fn new_with_initial(initial_crc: u64) -> Self {
+        Self {
+            computer: pclmulqdq::get_update(),
+            state: !initial_crc,
+        }
+    }
+
     /// Creates a new `Digest` using table-based algorithm.
     pub fn new_table() -> Self {
         Self {
