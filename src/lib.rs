@@ -36,10 +36,7 @@ impl Digest {
     /// It will perform runtime CPU feature detection to determine which
     /// algorithm to choose.
     pub fn new() -> Self {
-        Self {
-            computer: pclmulqdq::get_update(),
-            state: !0,
-        }
+        Self::new_with_initial(0)
     }
 
     /// Continues a computation from a previously returned `sum64` value.
