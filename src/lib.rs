@@ -36,9 +36,16 @@ impl Digest {
     /// It will perform runtime CPU feature detection to determine which
     /// algorithm to choose.
     pub fn new() -> Self {
+        Self::new_with_initial(0)
+    }
+
+    /// Continues a computation from a previously returned `sum64` value.
+    ///
+    /// A checksum of zero starts a new computation, just like `new`.
+    pub fn new_with_initial(initial_crc: u64) -> Self {
         Self {
             computer: pclmulqdq::get_update(),
-            state: !0,
+            state: !initial_crc,
         }
     }
 
